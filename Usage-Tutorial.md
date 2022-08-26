@@ -39,7 +39,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 
 ## UE Viewer FBX
 
-1. In your UE4.27 project run EUW_T3D_ActorImporter by right-clicking to show the dropdown menu > `Run Editor Utility Widget`
+1. In your UE4.27 project run `EUW_T3D_ActorImporter` by right-clicking to show the dropdown menu > `Run Editor Utility Widget`
 
 2. Enter the path to your exported map **.T3D** file into the `Auto-Load T3D` field.
 > Ensure the file is loaded by releasing focus on the text field (such as pressing the empty buttons). The line count of the file should be visible just under `Paste box:`
