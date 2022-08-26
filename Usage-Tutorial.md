@@ -3,9 +3,9 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 > The program `UE Viewer` name is often used interchangeably with `Umodel`
 
 ## Process
-* [Game Editor](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#game-editor)
-* [UE Viewer FBX](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#ue-viewer-fbx)
-* [Blender FBX](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#blender-fbx)
+* [Old Game Editor Export](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#old-game-editor-export)
+* [UE Viewer FBX Export](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#ue-viewer-fbx-export)
+* [Blender FBX Conversion](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#blender-fbx-conversion)
 * [UE4 FBX Import](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#ue4-fbx-import)
 * UE4 Actor Import
 * UE4-T3DConverter
@@ -13,7 +13,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 * UE4 BSP Import
 * TIPS
 
-## Game Editor
+## Old Game Editor Export
 1. Go to your old game's `.../system/` folder and open the editor; SwatEd.exe or UnrealEd.exe etc.
 2. Use File > Open and find your desired map in the (usually) `.../maps/` folder of the old game
 
@@ -37,7 +37,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 
 ![](https://imgur.com/J2HZA2I.png)
 
-## UE Viewer FBX
+## UE Viewer FBX Export
 > Ensure you have finished setting up your UE4 project with the downloaded widgets.
 
 1. In your UE4.27 project run `EUW_T3D_ActorImporter` by right-clicking to show the dropdown menu > `Run Editor Utility Widget`
@@ -78,7 +78,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 
 7. Read your noted `Parsed SM Objects` from earlier, find each related .usx under .../staticmeshes/ in your old game folder within umodel. Then for each one; `Right-click > Export`
 
-## Blender FBX
+## Blender FBX Conversion
 > Required: Blender PSK PSKX import plugin
 
 1. Open Blender and switch to the `Scripting` workspace using the tab up top.
