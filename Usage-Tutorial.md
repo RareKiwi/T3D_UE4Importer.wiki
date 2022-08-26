@@ -4,7 +4,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 
 ## Process
 * [Old Game Editor Export](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#old-game-editor-export)
-* [UE Viewer FBX Export](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#ue-viewer-fbx-export)
+* [UE Viewer Static Mesh Export](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#ue-viewer-static-mesh-export)
 * [Blender FBX Conversion](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#blender-fbx-conversion)
 * [UE4 FBX Import](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#ue4-fbx-import)
 * UE4 Actor Import
@@ -37,7 +37,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 
 ![](https://imgur.com/J2HZA2I.png)
 
-## UE Viewer FBX Export
+## UE Viewer Static Mesh Export
 > Ensure you have finished setting up your UE4 project with the downloaded widgets.
 
 1. In your UE4.27 project run `EUW_T3D_ActorImporter` by right-clicking to show the dropdown menu > `Run Editor Utility Widget`
