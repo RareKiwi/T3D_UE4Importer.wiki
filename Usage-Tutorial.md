@@ -27,7 +27,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 
 > This is for UE4-T3DConverter to work correctly later. Brushes will not be located correctly without this.
 
-> You should should be able to save the file now if you want, without breaking any built geometry or lighting.
+> You should be able to save the file now if you want, without breaking any built geometry or lighting.
 
 ![](https://imgur.com/N5TJhOu.png)
 
@@ -94,16 +94,92 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 
 ![](https://user-images.githubusercontent.com/26446469/186838770-1ac68926-512e-4301-8db1-468838527b50.png)
 
-4. B. When finished, you should be left with 1 model in the 3D view and in the Upper Right Scene Collections panel. Ensure that this is the last file in the last exported SM folder alphabetically.
+4. B. When finished, you should be left with 1 model in the 3D view and in the Upper Right Scene Collections panel. Ensure that this is the last file in the last exported SM folder alphabetically.  
 
-> **If it is not the last file**, then it is likely you saw or there was an error when .fbx exporting. This is usually a UV issue. 
+> **If it is not the last file**, then it is likely you saw or there was an error when .fbx exporting. This is usually a UV issue.  
+To resolve; Open the `UV Editing` workspace (ensure your object is selected). Next from the menu up top use `UV > Unwrap > Unwrap`.  
+Finally export this model manually with `File > Export > FBX` ensuring it uses the same name and folder as the imported file, but now as an .fbx extension.  
+Return to the `Scripting` workspace and press the `Run` button again.
 
-> To resolve; Open the `UV Editing` workspace (ensure your object is selected). Next from the menu up top use `UV > Unwrap > Unwrap`. 
-
-> Finally export this model manually with `File > Export > FBX` ensuring it uses the same name and folder as the imported file, but now as an .fbx extension.
-
-> Return to the `Scripting` workspace and press the `Run` button again.
-
-![](https://user-images.githubusercontent.com/26446469/186840320-9f77bdf8-c8ba-47c4-ac0a-3e22ea945686.png)
+![](https://imgur.com/I4ubaxh.png)
 
 ## UE4 FBX Import
+
+> Directory structure is optional with the exception of `/Texture` subfolder and Material Parameter \'`Diffuse`\'  
+The following setup is up to you, just an example of my structure, so you can follow along.
+
+* In UE4 make a folder somewhere to store your assets. For some of the photo examples, I'll use `/Game/Foodwall/` which contains my starting blank level Foodwall.  
+You should make your level now and save it.
+> UE4's `/Content` directory used to be called `/Game` and still is when referencing. Be sure to change `/Content` to `/Game` when copying paths.
+
+
+* Make a copy (in UE4) of the included materials `MM_Invisible` and `MM_T3D` to your level folder. Rename both to include your level name to find them easy.  
+> `MM_Invisible_Foodwall` and `MM_T3D_Foodwall` for example.
+
+
+* Create a subfolder `/Mesh/` in your level folder.
+> `/Game/Foodwall/Mesh/` as an example.
+
+***
+
+1. To use `EUW_ImportFBX` you need to set the default fbx import settings.  
+Import a random fbx to bring up the dialog. Use one of your exported and blender converted assets from your `/Umodel/` folder for example.
+
+![](https://imgur.com/VcEwBVp.png) ![](https://imgur.com/gQLspbR.png)
+
+2. At the top-right, reset defaults and try to match the photo examples. Notably:  
+   - Generate Missing Collision = ON
+   - Generate Lightmap UVs = ON
+   - Combine Meshes = ON
+   - Normal Import Method = Import Normals
+
+   - Search Location = Under Parent
+   - Material Import Method = Create New Instanced Materials
+   - Base Material Name = YOUR_COPIED_MATERIAL
+   > `/Game/Foodwall/MM_T3D_Foodwall` as an example.
+
+3. Press `Import` and delete anything that was created. The settings should now be correct.
+
+4. For each .usx group of FBX files, create a named folder under `/Content/YOURMAPNAME/Mesh/`
+> `.../Mesh/Arms_sm/` `.../Mesh/Bar_sm/` etc
+
+   > Pick a following method to import your FBX files.  
+Using option A; EUW_ImportFBX requires Victory Plugin but can be very fast if importing a batch of files.  
+Option B is default UE4 importing and should be used to import those few assets from the partially used .usx
+Use the `Parsed Static Meshes` noted from earlier.
+
+***
+
+5. ### Option A.
+   * `Right-Click > Run` on `EUW_ImportFBX`
+
+![](https://user-images.githubusercontent.com/26446469/186875920-c9045402-1a07-4ec1-acd0-59b7838e7311.png)
+
+   * For `Folder`; Enter the disk path to your `/Umodel` folder that contains your .FBX. **Append the .usx object folder you create if you want to selectively import per folder.**
+   * For `Replacement path`; Enter your level folder's `.../Mesh/` folder. **Append the .usx object folder you create if you want to selectively import per folder.**
+
+> Be sure to replace `/Content` with `/Game` !
+
+   * Press Import to begin.
+
+> Keep UE4 in focus while scripts run to ensure they run at full speed.
+
+***
+
+5. ### Option B.
+
+   * For each subfolder of `/Mesh/` that you created, locate the corresponding `.../Umodel/OBJECT/StaticMesh/` in your work folder and import the contained .fbx's by dragging them from windows to the UE4 content browser for example. Use the `Import All` button.
+
+***
+
+6. Press Save-All to save the created Material Instances  
+![](https://imgur.com/FPxYji3.png)
+
+7. For each folder of imported Static Meshes create a `/MaterialInstances/` within.  
+Move all of the Material Instances within. Use the respective filter to make this easy. 
+
+![](https://imgur.com/S4g9rSj.png) ![](https://imgur.com/dETqwyF.png)
+
+8. When importing the .FBX, due to the old Unreal Engine packaging it was possible for the material to have the same name as the mesh.  
+If the material was created by a different .FBX import before the .FBX of that name was imported, that later Static Mesh will not have been imported.  
+`Repeat steps 5 > 7` until you resolve the conflicts and all Static Meshes are imported.
