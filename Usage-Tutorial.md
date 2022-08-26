@@ -183,3 +183,19 @@ Move all of the Material Instances within. Use the respective filter to make thi
 8. When importing the .FBX, due to the old Unreal Engine packaging it was possible for the material to have the same name as the mesh.  
 If the material was created by a different .FBX import before the .FBX of that name was imported, that later Static Mesh will not have been imported.  
 `Repeat steps 5 > 7` until you resolve the conflicts and all Static Meshes are imported.
+
+9. Located each `.../Umodel/OBJECT_SM/` folder find the corresponding `/OBJECT_tex/` or `/OBJECT_t/` or `/OBJECT_TSM/` etc that contains the textures within it's `.../Texture/` folder in the work folder's `.../Umodel/`. This should have been exported automatically by UE Viewer earlier as the Static Meshes referenced them.
+
+10. In UE4 create a `/Texture` subfolder (NOT `/Textures` or any other name) within each `.../Mesh/OBJECT_SM/` directory of imported static meshes.  
+`Import the textures located for each.`
+
+![](https://imgur.com/SJ7k9BY.png)
+
+11. `Run EUW_T3D_ActorImporter` if it's not already.  
+In UE4 go to your `.../Mesh/` directory, filter by `Static Mesh` and select EVERYTHING.  
+In `EUW_T3D_ActorImporter` press `Assign Textures`  
+
+> If you imported your textures in the right subfolders, your Materials and corresponding Static Meshes should now have colour!  
+This process relies entirely on the texture being the same name of the material or mesh.
+
+![](https://imgur.com/uo9BYS7.png)
