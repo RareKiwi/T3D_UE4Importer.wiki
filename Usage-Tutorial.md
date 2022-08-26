@@ -155,8 +155,8 @@ Use the `Parsed Static Meshes` noted from earlier.
 
 ![](https://user-images.githubusercontent.com/26446469/186875920-c9045402-1a07-4ec1-acd0-59b7838e7311.png)
 
-   * For `Folder`; Enter the disk path to your `/Umodel` folder that contains your .FBX. **Append the .usx object folder you create if you want to selectively import per folder.**
-   * For `Replacement path`; Enter your level folder's `.../Mesh/` folder. **Append the .usx object folder you create if you want to selectively import per folder.**
+   * For `Folder`; Enter the disk path to your `/Umodel` folder that contains your .FBX. **Append the .usx object folder you created if you want to selectively import per folder.**
+   * For `Replacement path`; Enter your level folder's `.../Mesh/` folder. **Append the .usx object folder you created if you want to selectively import per folder.**
 
 > Be sure to replace `/Content` with `/Game` !
 
@@ -175,7 +175,7 @@ Use the `Parsed Static Meshes` noted from earlier.
 6. Press Save-All to save the created Material Instances  
 ![](https://imgur.com/FPxYji3.png)
 
-7. For each folder of imported Static Meshes create a `/MaterialInstances/` within.  
+7. For each folder of imported Static Meshes create a `/MaterialInstances/` subfolder within.  
 Move all of the Material Instances within. Use the respective filter to make this easy. 
 
 ![](https://imgur.com/S4g9rSj.png) ![](https://imgur.com/dETqwyF.png)
