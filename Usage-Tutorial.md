@@ -1,9 +1,11 @@
 This is a walkthrough of how to utilize the widgets. The process and widgets were originally made for Rainbow Six 3: Raven Shield but also work with SWAT 4 and probably other games of the same era with an unreal editor.
 
+> The program `UE Viewer` name is often used interchangeably with `Umodel`
+
 ## Process
 * [Game Editor](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#game-editor)
 * [UE Viewer FBX](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#ue-viewer-fbx)
-* Blender FBX
+* [Blender FBX](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#blender-fbx)
 * UE4 FBX Import
 * UE4 Actor Import
 * UE4-T3DConverter
@@ -37,3 +39,42 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 
 ## UE Viewer FBX
 
+1. In your UE4.27 project run EUW_T3D_ActorImporter by right-clicking to show the dropdown menu > `Run Editor Utility Widget`
+
+2. Enter the path to your exported map **.T3D** file into the `Auto-Load T3D` field.
+> Ensure the file is loaded by releasing focus on the text field (such as pressing the empty buttons). The line count of the file should be visible just under `Paste box:`
+
+![](https://user-images.githubusercontent.com/26446469/186830976-db5c27d9-c396-402b-8877-e3865a82ff37.png)
+
+3. Press the Parse Actors button to sort through the file.
+> Keep UE4 in focus while scripts run to ensure they run at full speed.
+
+> If any action seems to stop before finishing you may need to `Edit > Project Settings > Engine : General Settings > Maximum Loop Iteration Count`
+>> Mine is set to `10000000`
+
+![](https://user-images.githubusercontent.com/26446469/186832174-cf0d58d1-46fc-4dc2-94a9-a67b09b5817b.jpg)
+
+3. Copy the contents of `Parsed SM Objects` and `Parsed Static Meshes` to a notepad for your reference.
+
+>SM Objects is the list of referenced .usx objects the static meshes in the map use. These are the ones you will need to extract using UE viewer
+
+>Often, besides the main map .usx, only a few assets are referenced from each object. This is where you'd use the Parsed Static Meshes to decide what to import later.
+
+4. Copy the contents of `No Planes`, open your map .T3D, and replace the contents with what you just copied.
+>Needed if your old game uses anti-portals, portals or other planar brushes. Importing these to UE4 will completely break the BSP geo.
+
+![](https://user-images.githubusercontent.com/26446469/186834217-806918c5-9ae4-4994-b51a-d71c4902d9cb.png)
+
+5. Open UE Viewer and enter in your game path and version. Press Ok.
+
+![Rainbow Six 3](https://user-images.githubusercontent.com/26446469/186834905-2a0e077a-8ffe-48e6-8892-1d6086154477.png) ![SWAT 4](https://user-images.githubusercontent.com/26446469/186834908-3ddf4aa0-ba3f-42d8-a20f-ea5d929108b2.png)
+
+6. Set your export settings in `Tools > Options` 
+> I recommend a subfolder such as .../umodel/ in your work folder (**NOT your UE4  project**)
+>> Models and textures will be exported to this same folder
+
+![](https://user-images.githubusercontent.com/26446469/186835755-2d3aeec8-d817-44c0-853a-b36f5b1ad116.png)
+
+7. Read your noted `Parsed SM Objects` from earlier, find the related .usx under .../staticmeshes/ in your old game folder within umodel. Then `Right-click > Export`
+
+## Blender FBX
