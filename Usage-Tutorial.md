@@ -83,7 +83,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 
 1. Open Blender and switch to the `Scripting` workspace using the tab up top.
 
-2. In the center panel, use the `Open` button then navigate and open the downloaded [`blenderconvert.py`](https://github.com/RareKiwi/T3D_UE4Importer/blob/main/blenderconvert.py) script.
+2. In the center panel, use the `Open` button then navigate and open the downloaded [`blenderconvert.py`](https://raw.githubusercontent.com/RareKiwi/T3D_UE4Importer/main/blenderconvert.py) script.
 
 3. Ensure the path to your umodel folder is correct and syntaxed correctly. **Do not** use windows' \ back slashes unless doubled \\\ and **DO NOT** use a slash at the end of the path.
 > You may wish to permanently edit the script using notepad etc then repeat step 2
