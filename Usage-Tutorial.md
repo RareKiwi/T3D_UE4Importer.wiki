@@ -196,6 +196,6 @@ In UE4 go to your `.../Mesh/` directory, filter by `Static Mesh` and select EVER
 In `EUW_T3D_ActorImporter` press `Assign Textures`  
 
 > If you imported your textures in the right subfolders, your Materials and corresponding Static Meshes should now have colour!  
-This process relies entirely on the texture being the same name of the material or mesh.
+This process relies entirely on the texture being the same name of the material or mesh. Thank the original game devs for their naming discipline if it works!
 
 ![](https://imgur.com/uo9BYS7.png)
