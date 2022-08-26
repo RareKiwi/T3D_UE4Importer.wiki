@@ -6,7 +6,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 * [Game Editor](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#game-editor)
 * [UE Viewer FBX](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#ue-viewer-fbx)
 * [Blender FBX](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#blender-fbx)
-* UE4 FBX Import
+* [UE4 FBX Import](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#ue4-fbx-import)
 * UE4 Actor Import
 * UE4-T3DConverter
 * UE4 + UE Viewer BSP Materials
@@ -38,6 +38,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 ![](https://imgur.com/J2HZA2I.png)
 
 ## UE Viewer FBX
+> Ensure you have finished setting up your UE4 project with the downloaded widgets.
 
 1. In your UE4.27 project run `EUW_T3D_ActorImporter` by right-clicking to show the dropdown menu > `Run Editor Utility Widget`
 
@@ -75,6 +76,34 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 
 ![](https://user-images.githubusercontent.com/26446469/186835755-2d3aeec8-d817-44c0-853a-b36f5b1ad116.png)
 
-7. Read your noted `Parsed SM Objects` from earlier, find the related .usx under .../staticmeshes/ in your old game folder within umodel. Then `Right-click > Export`
+7. Read your noted `Parsed SM Objects` from earlier, find each related .usx under .../staticmeshes/ in your old game folder within umodel. Then for each one; `Right-click > Export`
 
 ## Blender FBX
+> Required: Blender PSK PSKX import plugin
+
+1. Open Blender and switch to the `Scripting` workspace using the tab up top.
+
+2. In the center panel, use the `Open` button then navigate and open the downloaded `blenderconvert.py` script.
+
+3. Ensure the path to your umodel folder is correct and syntaxed correctly. **Do not** use windows' \ back slashes unless doubled \\ and **DO NOT** use a slash at the end of the path.
+> You may wish to permanently edit the script using notepad etc then repeat step 2
+
+> Ensure your `File > Export > .fbx` settings are defaulted.
+
+4. A. Press the Run (play shaped) button. Blender should freeze while working, you can follow the progress by searching through the folders, and seeing .fbx files appear.
+
+![](https://user-images.githubusercontent.com/26446469/186838770-1ac68926-512e-4301-8db1-468838527b50.png)
+
+4. B. When finished, you should be left with 1 model in the 3D view and in the Upper Right Scene Collections panel. Ensure that this is the last file in the last exported SM folder alphabetically.
+
+> **If it is not the last file**, then it is likely you saw or there was an error when .fbx exporting. This is usually a UV issue. 
+
+> To resolve; Open the `UV Editing` workspace (ensure your object is selected). Next from the menu up top use `UV > Unwrap > Unwrap`. 
+
+> Finally export this model manually with `File > Export > FBX` ensuring it uses the same name and folder as the imported file, but now as an .fbx extension.
+
+> Return to the `Scripting` workspace and press the `Run` button again.
+
+![](https://user-images.githubusercontent.com/26446469/186840320-9f77bdf8-c8ba-47c4-ac0a-3e22ea945686.png)
+
+## UE4 FBX Import
