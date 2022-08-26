@@ -1,8 +1,8 @@
 This is a walkthrough of how to utilize the widgets. The process and widgets were originally made for Rainbow Six 3: Raven Shield but also work with SWAT 4 and probably other games of the same era with an unreal editor.
 
 ## Process
-* [Game Editor](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial/_edit#game-editor)
-* [UE Viewer FBX](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial/_edit#ue-viewer-fbx)
+* [Game Editor](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#game-editor)
+* [UE Viewer FBX](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#ue-viewer-fbx)
 * Blender FBX
 * UE4 FBX Import
 * UE4 Actor Import
