@@ -3,7 +3,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 > The program `UE Viewer` name is often used interchangeably with `Umodel`
 
 ## Process
-* [Old Game Editor Export](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#old-game-editor-export)
+* [Old Game Editor Export](#old-game-editor-export)
 * [UE Viewer Static Mesh Export](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#ue-viewer-static-mesh-export)
 * [Blender FBX Conversion](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#blender-fbx-conversion)
 * [UE4 FBX Import](https://github.com/RareKiwi/T3D_UE4Importer/wiki/Usage-Tutorial#ue4-fbx-import)
