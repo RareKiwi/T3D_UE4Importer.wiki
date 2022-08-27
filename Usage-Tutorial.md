@@ -319,7 +319,7 @@ Run `Read Materials` if not done earlier or the widget was re-opened.
 
 6. If you've followed along correctly your level should now be imported with actors and brush geometry with materials assigned.
 
-> You'll note texture alignment on BSP is off 
+> You'll note texture alignment on BSP is misaligned.  
 For Rainbow Six maps at least, a good starting point is to select everything in your map with `CTRL + A`  
 Then under the details window, go to the Surface Properties and enter in `U 2.56 V 2.56` to the Scale, then press `Apply`
 
