@@ -10,7 +10,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 * [UE4 Actor Import](#ue4-actor-import)
 * [UE4-T3DConverter](#ue4-t3dconverter)
 * [UE4 + UE Viewer BSP Materials](#ue4--ue-viewer-bsp-materials)
-* UE4 BSP Import
+* [UE4 BSP Import](#ue4-bsp-import)
 * TIPS
 
 ## Old Game Editor Export
@@ -247,9 +247,52 @@ One method is covered in the [#UE Viewer Static Mesh Export](#ue-viewer-static-m
 
 3. For `UE4 Material Path:` Set the relative reference to your levels folder within your UE4 project. Append a `/Materials/` directory we will make soon.
 
+> The folder `/Materials/` is up to you, but will need to be matched in the next section's steps.
+
 4. Press `Convert` and confirm a new copy of your .T3D appeared in your work folder with suffix `_UE4` added to the name.
 
 ![UE4-T3DConverter](https://user-images.githubusercontent.com/26446469/187014457-d0b14fa1-3904-4374-abc0-d099f9ccbd16.png)
 ![](https://user-images.githubusercontent.com/26446469/187014534-afc92fac-e2ee-4ad4-9a56-192ea9f527b1.png)
 
 ## UE4 + UE Viewer BSP Materials
+
+1. In UE4, create a `/Materials/` subfolder within your level folder
+
+[](https://imgur.com/1dnLJnt.png)
+
+2. If it's not open already; In your UE4.27 project run `EUW_T3D_ActorImporter` by right-clicking to show the dropdown menu > `Run Editor Utility Widget`
+
+3. We will now use the bottom section of this widget.  
+For `BSP _UE4.T3D:` add the path to the exported levels _UE4.T3D that you just created in the previous section.
+
+> Ensure the file is loaded by releasing focus on the text field (such as pressing the empty buttons). The line count of the file should be visible just under the second `Paste box:`
+
+4. Press `Read Materials`
+
+![](https://imgur.com/uqGqL3B.png)
+
+6. Copy the `Parsed BSP Materials` to a notepad for your reference.
+
+![](https://imgur.com/nZN3tkt.png)
+
+7. Using the `noted Parsed BSP Materials` as reference, use Umodel to export the .usx object containing the texture from the old game's directory to your working folder's `/umodel/` directory.  
+The object to extract will be the name's of the subfolder just after `.../Materials/ in each path in your list.
+
+> Return to the steps in [#UE Viewer Static Mesh Export](#ue-viewer-static-mesh-export) for UE Viewer help if needed.
+
+![](https://imgur.com/DdQdlaa.png)
+
+8. Fill out the rest of the widget's fields  
+   - `Textures on disk:` should be the `.../Umodel/` you just extracted the textures to.
+   - `Create Materials:` should be the `/Materials/` subfolder within your UE4 level folder.
+   - `Parent material:` should be your copy of the included `MM_T3D`.
+   > To get a reference to the parent material use `Right-Click > Copy Reference` in the content browser, then paste the result into the widget field.
+
+9. Press `Make Material Instances`
+
+![](https://imgur.com/TVOZElT.png)
+
+10. Open the `/Materials/` folder, filter by `Material Instances` and confirm the Material instances and textures have been created/imported.  
+`Save All`
+
+## UE4 BSP Import
