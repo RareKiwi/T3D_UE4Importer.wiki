@@ -7,8 +7,8 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 * [UE Viewer Static Mesh Export](#ue-viewer-static-mesh-export)
 * [Blender FBX Conversion](#blender-fbx-conversion)
 * [UE4 FBX Import](#ue4-fbx-import)
-* UE4 Actor Import
-* UE4-T3DConverter
+* [UE4 Actor Import](#ue4-actor-import)
+* [UE4-T3DConverter](#ue4-t3dconverter)
 * UE4 + UE Viewer BSP Materials
 * UE4 BSP Import
 * TIPS
@@ -189,7 +189,7 @@ If the material was created by a different .FBX import before the .FBX of that n
 10. In UE4 create a `/Texture` subfolder (NOT `/Textures` or any other name) within each `.../Mesh/OBJECT_SM/` directory of imported static meshes.  
 `Import the textures located for each.`
 
-![](https://imgur.com/SJ7k9BY.png)
+<img src="https://imgur.com/SJ7k9BY.png" alt="drawing" width="700"/>  
 
 11. `Run EUW_T3D_ActorImporter` if it's not already.  
 In UE4 go to your `.../Mesh/` directory, filter by `Static Mesh` and select EVERYTHING.  
@@ -199,3 +199,55 @@ In `EUW_T3D_ActorImporter` press `Assign Textures`
 This process relies entirely on the texture being the same name of the material or mesh. Thank the original game devs for their naming discipline if it works!
 
 ![](https://imgur.com/uo9BYS7.png)
+
+## UE4 Actor Import
+
+1. Open your level to import into.
+
+2. In your UE4.27 project run `EUW_T3D_ActorImporter` by right-clicking to show the dropdown menu > `Run Editor Utility Widget`
+
+3. If not already done; Fill out the Auto-Load T3D. Ensure it is loaded under 'Paste box'  
+Run `Parse Actors` if not already done.
+
+4. Add your level's mesh folder from earlier to `Mesh Parent Dir`.
+
+5. Next you'll run `Place Actors`  
+Pick what you want to import, usually `SMA` `Lights` and `Generic` are all wanted.  
+For Lights you have the `Fake` option to try emulate the old non-inverse squared fall-off look of the older Unreal Engine lighting.
+
+   Press the `Place Actors` button. 
+> Keep UE4 focused. UE4 will be very unresponsive while this runs.
+
+![](https://user-images.githubusercontent.com/26446469/187013875-8fe716cd-f618-4bcd-a4b0-5317b7a7b9c2.jpg)
+
+6. You should see your actors in the level. If your import didn't include a directional light you can turn on the unlit view-mode to verify.  
+See the [#TIPS](#tips) section for further methods of initial cleanup.
+
+![UE4Editor_Z7IgUia51n](https://user-images.githubusercontent.com/26446469/187014109-34511b09-bb78-4801-9bae-6bab732a2d4f.png)
+
+* If you used the 'Fake' light option;  
+Select all point lights and spot lights using the world outliner.
+
+![](https://imgur.com/yheM3Ei.png)
+
+* In the details panel under Light, untick `Use Inverse Squared Falloff`
+
+> You may need to toggle the advanced arrow ![](https://imgur.com/XC6k6W2.png)
+
+![](https://imgur.com/3Thj6cr.png)
+
+## UE4-T3DConverter
+
+> If your game includes planar BSP, you will need to filter them out before continuing.  
+One method is covered in the [#UE Viewer Static Mesh Export](#ue-viewer-static-mesh-export) section; `Steps 1 > 4`. Notably step 4.
+
+1. Open `UE4-T3DConverter.exe`
+
+2. For `Input T3D File:` browse and select your exported .T3D file (with the filtered out planar brushes)
+
+3. Set the relative reference to your levels folder within your UE4 project. Append a `/Materials/` folder we will make soon.
+
+4. Press `Convert` and confirm a new copy of your .T3D appeared in your work folder with suffix `_UE4` added to the name.
+
+![UE4-T3DConverter](https://user-images.githubusercontent.com/26446469/187014457-d0b14fa1-3904-4374-abc0-d099f9ccbd16.png)
+
