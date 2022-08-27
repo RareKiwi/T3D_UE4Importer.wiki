@@ -132,7 +132,6 @@ Import a random fbx to bring up the dialog. Use one of your exported and blender
    - Generate Lightmap UVs = ON
    - Combine Meshes = ON
    - Normal Import Method = Import Normals
-
    - Search Location = Under Parent
    - Material Import Method = Create New Instanced Materials
    - Base Material Name = YOUR_COPIED_MATERIAL
@@ -276,7 +275,7 @@ For `BSP _UE4.T3D:` add the path to the exported levels _UE4.T3D that you just c
 ![](https://imgur.com/nZN3tkt.png)
 
 7. Using the `noted Parsed BSP Materials` as reference, use Umodel to export the .usx object containing the texture from the old game's directory to your working folder's `/umodel/` directory.  
-The object to extract will be the name's of the subfolder just after `.../Materials/ in each path in your list.
+The object to extract will be the name's of the subfolder just after `.../Materials/` in each path in your list.
 
 > Return to the steps in [#UE Viewer Static Mesh Export](#ue-viewer-static-mesh-export) for UE Viewer help if needed.
 
@@ -295,4 +294,33 @@ The object to extract will be the name's of the subfolder just after `.../Materi
 10. Open the `/Materials/` folder, filter by `Material Instances` and confirm the Material instances and textures have been created/imported.  
 `Save All`
 
+![](https://imgur.com/ZqOheNQ.png)
+
 ## UE4 BSP Import
+
+1. Open your UE4 level if not already.
+
+2. In the `Place Actors` tab add a BSP box to the level.  
+Set the position to `0,0,0` and the scale to `200,200,200`
+
+> This brush needs to encompass the entire imported level of brushes so they can subtractive cut into it.
+
+![](https://imgur.com/pjaR3qF.png)![](https://imgur.com/V9JUXOg.png)
+
+3. If it's not open already; In your UE4.27 project run `EUW_T3D_ActorImporter`  
+For `BSP _UE4.T3D:` add the path to the exported levels _UE4.T3D if it's not already filled out.
+Run `Read Materials` if not done earlier or the widget was re-opened.
+
+4. In the `Fixed materials T3D:` section select-all (CTRL+A) then copy the text to your clipboard.
+
+![](https://imgur.com/G8PIcu8.png)
+
+5. Bring your level's viewport into focus, then Edit > Paste (CTRL+V) the BSP into your map.
+
+6. If you've followed along correctly your level should now be imported with actors and brush geometry with materials assigned.
+
+> You'll note texture alignment on BSP is off 
+For Rainbow Six maps at least, a good starting point is to select everything in your map with `CTRL + A`  
+Then under the details window, go to the Surface Properties and enter in `U 2.56 V 2.56` to the Scale, then press `Apply`
+
+![](https://imgur.com/Bao3mpz.png)
