@@ -9,7 +9,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 * [UE4 FBX Import](#ue4-fbx-import)
 * [UE4 Actor Import](#ue4-actor-import)
 * [UE4-T3DConverter](#ue4-t3dconverter)
-* UE4 + UE Viewer BSP Materials
+* [UE4 + UE Viewer BSP Materials](#ue4-+-ue-viewer-bsp-materials)
 * UE4 BSP Import
 * TIPS
 
@@ -245,9 +245,11 @@ One method is covered in the [#UE Viewer Static Mesh Export](#ue-viewer-static-m
 
 2. For `Input T3D File:` browse and select your exported .T3D file (with the filtered out planar brushes)
 
-3. Set the relative reference to your levels folder within your UE4 project. Append a `/Materials/` folder we will make soon.
+3. For `UE4 Material Path:` Set the relative reference to your levels folder within your UE4 project. Append a `/Materials/` directory we will make soon.
 
 4. Press `Convert` and confirm a new copy of your .T3D appeared in your work folder with suffix `_UE4` added to the name.
 
 ![UE4-T3DConverter](https://user-images.githubusercontent.com/26446469/187014457-d0b14fa1-3904-4374-abc0-d099f9ccbd16.png)
+![](https://user-images.githubusercontent.com/26446469/187014534-afc92fac-e2ee-4ad4-9a56-192ea9f527b1.png)
 
+## UE4 + UE Viewer BSP Materials
