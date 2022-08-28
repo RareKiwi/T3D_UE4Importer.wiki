@@ -197,7 +197,7 @@ In `EUW_T3D_ActorImporter` press `Assign Textures`
 > If you imported your textures in the right subfolders, your Materials and corresponding Static Meshes should now have colour!  
 This process relies entirely on the texture being the same name of the material or mesh. Thank the original game devs for their naming discipline if it works!
 
-![](https://imgur.com/uo9BYS7.png)
+![](https://imgur.com/Tr2g81n.png)
 
 ## UE4 Actor Import
 
@@ -217,7 +217,7 @@ For Lights you have the `Fake` option to try emulate the old non-inverse squared
    Press the `Place Actors` button. 
 > Keep UE4 focused. UE4 will be very unresponsive while this runs.
 
-![](https://user-images.githubusercontent.com/26446469/187013875-8fe716cd-f618-4bcd-a4b0-5317b7a7b9c2.jpg)
+![](https://imgur.com/8rEydTA.png)
 
 6. You should see your actors in the level. If your import didn't include a directional light you can turn on the unlit view-mode to verify.  
 See the [#TIPS](#tips) section for further methods of initial cleanup.
