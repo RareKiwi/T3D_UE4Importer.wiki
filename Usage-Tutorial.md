@@ -117,7 +117,7 @@ You should make your level now and save it.
 > `MM_Invisible_Foodwall` and `MM_T3D_Foodwall` for example.
 
 
-* Create a subfolder `/Mesh/` in your level folder.
+ * Create a subfolder `/Mesh/` in your level folder.
 > `/Game/Foodwall/Mesh/` as an example.
 
 ***
@@ -125,7 +125,9 @@ You should make your level now and save it.
 1. To use `EUW_ImportFBX` you need to set the default fbx import settings.  
 Import a random fbx to bring up the dialog. Use one of your exported and blender converted assets from your `/Umodel/` folder for example.
 
-<img src="https://imgur.com/VcEwBVp.png" alt="drawing" width="150"/> <img src="https://imgur.com/gQLspbR.png" alt="drawing" width="150"/>
+| Rainbow Six 3: Ravenshield | SWAT 4 |
+| ----- | ----- |
+| ![](https://imgur.com/VcEwBVp.png) | ![](https://imgur.com/gQLspbR.png) |
 
 2. At the top-right, reset defaults and try to match the photo examples. Notably:  
    - Generate Missing Collision = ON
