@@ -125,7 +125,7 @@ You should make your level now and save it.
 1. To use `EUW_ImportFBX` you need to set the default fbx import settings.  
 Import a random fbx to bring up the dialog. Use one of your exported and blender converted assets from your `/Umodel/` folder for example.
 
-![](https://imgur.com/VcEwBVp.png) ![](https://imgur.com/gQLspbR.png)
+<img src="https://imgur.com/VcEwBVp.png" alt="drawing" width="250"/> <img src="https://imgur.com/gQLspbR.png" alt="drawing" width="250"/>
 
 2. At the top-right, reset defaults and try to match the photo examples. Notably:  
    - Generate Missing Collision = ON
