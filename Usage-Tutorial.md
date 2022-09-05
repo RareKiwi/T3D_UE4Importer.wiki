@@ -374,7 +374,7 @@ Also export any weight painted textures here if there are any.
 ![UnrealEd_0R11lk8FIf](https://user-images.githubusercontent.com/26446469/188374825-7fa5febf-8fa3-4952-9309-5c5565bb3e5b.png)
 ![UnrealEd_FCh09Jv1wv](https://user-images.githubusercontent.com/26446469/188374867-dc9e08c0-ced9-4b32-a000-05a172f3f234.png)
 
-13. If the X and Y from TerrainScale in `step 5` are not open; open Photoshop. UE4 wont support different X and Y values.
+13. If the X and Y from TerrainScale in `step 5` are not equal; open Photoshop. UE4 wont support different X and Y values.
 
 14. Scaling is going to produce artifacts so you may wish to double your resolution. You'll need to account for that later.
 > Use Bicubic when resampling or the default sharpening will break your heightmap.
