@@ -68,7 +68,9 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 
 5. Open UE Viewer and enter in your game path and version. Press Ok.
 
-![Rainbow Six 3](https://user-images.githubusercontent.com/26446469/186834905-2a0e077a-8ffe-48e6-8892-1d6086154477.png) ![SWAT 4](https://user-images.githubusercontent.com/26446469/186834908-3ddf4aa0-ba3f-42d8-a20f-ea5d929108b2.png)
+| Rainbow Six 3: Ravenshield | SWAT 4 |
+| ----- | ----- |
+| ![Rainbow Six 3](https://user-images.githubusercontent.com/26446469/186834905-2a0e077a-8ffe-48e6-8892-1d6086154477.png) | ![SWAT 4](https://user-images.githubusercontent.com/26446469/186834908-3ddf4aa0-ba3f-42d8-a20f-ea5d929108b2.png) |
 
 6. Set your export settings in `Tools > Options` 
 > I recommend a subfolder such as .../umodel/ in your work folder (**NOT your UE4  project**)
@@ -144,17 +146,18 @@ Import a random fbx to bring up the dialog. Use one of your exported and blender
 4. For each .usx group of FBX files, create a named folder under `/Content/YOURMAPNAME/Mesh/`
 > `.../Mesh/Arms_sm/` `.../Mesh/Bar_sm/` etc
 
-   > Pick a following method to import your FBX files.  
-Using option A; EUW_ImportFBX requires Victory Plugin but can be very fast if importing a batch of files.  
-Option B is default UE4 importing and should be used to import those few assets from the partially used .usx
-Use the `Parsed Static Meshes` noted from earlier.
+5. Pick a following method to import your FBX files.  
+Option A; EUW_ImportFBX requires Victory Plugin but can be very fast if importing a batch of files.  
+Option B; is default UE4 importing and should be used to import those few assets from the partially used .usx  
+Use the `Parsed Static Meshes` noted from earlier to decide. 
+> Alternatively you can just select the entire dirctory to import with EUW_ImportFBX. The subfolders will be automatically created and imported.
 
 ***
 
-5. ### Option A.
+6. ### Option A.
    * `Right-Click > Run` on `EUW_ImportFBX`
 
-![](https://user-images.githubusercontent.com/26446469/186875920-c9045402-1a07-4ec1-acd0-59b7838e7311.png)
+![UE4Editor_u3A15rxIjA](https://user-images.githubusercontent.com/26446469/188361599-549fdf6a-e0d2-4fe8-a478-88c81fd2e797.png)
 
    * For `Folder`; Enter the disk path to your `/Umodel` folder that contains your .FBX. **Append the .usx object folder you created if you want to selectively import per folder.**
    * For `Replacement path`; Enter your level folder's `.../Mesh/` folder. **Append the .usx object folder you created if you want to selectively import per folder.**
@@ -167,27 +170,27 @@ Use the `Parsed Static Meshes` noted from earlier.
 
 ***
 
-5. ### Option B.
+6. ### Option B.
 
    * For each subfolder of `/Mesh/` that you created, locate the corresponding `.../Umodel/OBJECT/StaticMesh/` in your work folder and import the contained .fbx's by dragging them from windows to the UE4 content browser for example. Use the `Import All` button.
 
 ***
 
-6. Press Save-All to save the created Material Instances  
+7. Press Save-All to save the created Material Instances  
 ![](https://imgur.com/FPxYji3.png)
 
-7. For each folder of imported Static Meshes create a `/MaterialInstances/` subfolder within.  
+8. For each folder of imported Static Meshes create a `/MaterialInstances/` subfolder within.  
 Move all of the Material Instances within. Use the respective filter to make this easy. 
 
 ![](https://imgur.com/S4g9rSj.png) ![](https://imgur.com/dETqwyF.png)
 
-8. When importing the .FBX, due to the old Unreal Engine packaging it was possible for the material to have the same name as the mesh.  
+9. When importing the .FBX, due to the old Unreal Engine packaging it was possible for the material to have the same name as the mesh.  
 If the material was created by a different .FBX import before the .FBX of that name was imported, that later Static Mesh will not have been imported.  
 `Repeat steps 5 > 7` until you resolve the conflicts and all Static Meshes are imported.
 
-9. Located each `.../Umodel/OBJECT_SM/` folder find the corresponding `/OBJECT_tex/` or `/OBJECT_t/` or `/OBJECT_TSM/` etc that contains the textures within it's `.../Texture/` folder in the work folder's `.../Umodel/`. This should have been exported automatically by UE Viewer earlier as the Static Meshes referenced them.
+10. Located each `.../Umodel/OBJECT_SM/` folder find the corresponding `/OBJECT_tex/` or `/OBJECT_t/` or `/OBJECT_TSM/` etc that contains the textures within it's `.../Texture/` folder in the work folder's `.../Umodel/`. This should have been exported automatically by UE Viewer earlier as the Static Meshes referenced them.
 
-10. In UE4 create a `/Texture` subfolder (NOT `/Textures` or any other name) within each `.../Mesh/OBJECT_SM/` directory of imported static meshes.  
+11. In UE4 create a `/Texture` subfolder (NOT `/Textures` or any other name) within each `.../Mesh/OBJECT_SM/` directory of imported static meshes.  
 `Import the textures located for each.`
 
 <img src="https://imgur.com/SJ7k9BY.png" alt="drawing" width="700"/>  
