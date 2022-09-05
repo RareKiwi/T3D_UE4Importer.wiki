@@ -11,6 +11,7 @@ This is a walkthrough of how to utilize the widgets. The process and widgets wer
 * [UE4-T3DConverter](#ue4-t3dconverter)
 * [UE4 + UE Viewer BSP Materials](#ue4--ue-viewer-bsp-materials)
 * [UE4 BSP Import](#ue4-bsp-import)
+* [Terrain to Landscape](#Terrain-to-Landscape)
 * TIPS
 
 ## Old Game Editor Export
@@ -329,3 +330,79 @@ For Rainbow Six maps at least, a good starting point is to select everything in 
 Then under the details window, go to the Surface Properties and enter in `U 2.56 V 2.56` to the Scale, then press `Apply`
 
 ![](https://imgur.com/Bao3mpz.png)
+
+## Terrain to Landscape
+
+> Prerequisites: 
+- [TerreSculptor 2.0](http://www.demenzunmedia.com/home/support-archive/) (2.0 is free, found on the support page.)  
+- Photoshop for scaling. Or another image editor that supports 16-bit.
+
+1. Go to your old game's `.../system/` folder and open the editor; SwatEd.exe or UnrealEd.exe etc.
+2. Use File > Open and find your desired map in the (usually) `.../maps/` folder of the old game
+
+> Note: Running these editors in an OS newer than Windows 7 will have issues. Notably selecting objects by clicking will freeze the program for some time, often depending on how much of the level is in view.
+
+3. `Edit > Search for Actors...`
+
+4. Find the terrain info. Double click to select it from the list.  
+Open `Edit > Actor Properties` if not open.
+
+5. Under `- Terrain Info` take note of the info, notably;
+- TerrainMap
+- TerrainScale
+
+6. Under `- Display` note the combined value of `DrawScale` and `DrawScale3D`
+
+7. Under `- Movement` note the `Location` (and rotation if not 0)
+
+8. Open `View > Show Texture Browser`.
+
+9. Using the drop downs find the texture from `step 5` `TerrrainMap`.
+
+10. Right-Click the heightmap (TerrrainMap) and export it to your work folder.  
+Also export any weight painted textures here if there are any.
+
+11. Open TerreSculptor 2.0 and `Import Terrain` the heightmap you just saved
+> `File > Import Terrain` if you skipped the load dialog.
+
+> Change the file type to .bmp
+
+![UnrealEd_iVPAlmUwm2](https://user-images.githubusercontent.com/26446469/188374144-9471c03a-e765-42fd-93fb-9b412c87c307.png)
+
+12. `File > Export` select `PNG image` and use 16-bit grayscale. Put it in your work folder.
+
+![UnrealEd_0R11lk8FIf](https://user-images.githubusercontent.com/26446469/188374825-7fa5febf-8fa3-4952-9309-5c5565bb3e5b.png)
+![UnrealEd_FCh09Jv1wv](https://user-images.githubusercontent.com/26446469/188374867-dc9e08c0-ced9-4b32-a000-05a172f3f234.png)
+
+13. If the X and Y from TerrainScale in `step 5` are not open; open Photoshop. UE4 wont support different X and Y values.
+
+14. Scaling is going to produce artifacts so you may wish to double your resolution. You'll need to account for that later.
+> Use Bicubic when resampling or the default sharpening will break your heightmap.
+
+15. From the `TerrainScale` work out the multiplication decrease needed to get from the large number to the small one.
+> IE Your X,Y,Z is 120,150,35 so 120 / 150 = 0.8
+
+16. Use `Image > Image Size...`, ensure the the paper-clip link is deactivated to enable non-uniform scaling and Resample is set to Bicubic. The Width/Height value should be pixels.  
+Multiply the smaller X or Y axis Width or Height by the above muliplier ratio. Press OK.
+
+17. Open `Image > Canvas Size...`. The Width/Height value should be pixels. Change the smaller value to match the large one. Press OK.
+> Optionally you can use the free Flaming Pear plugin `Filter > Flaming Pear > Solidify` to fill in the blank areas. (Double click the Background layer under the Layers window to unlock it before expanding the canvas, then use the filter. Right-click and flatten the layer after)
+
+18. Save your image as a .png
+> If the option isn't there, flatten your layers first.
+
+19. Use a similar process to scale weight paint masks.
+
+20. In UE4 open your level and switch to landscape mode (Shift + 2)
+
+21. Under Manage, open `New` if not already then select `Import from File`.
+
+22. Specify your .png either exported from TerreSculptor (if no XY scaling needed or Photoshop.)  
+Use the values from steps `5 > 7` as a start. 
+`Import`
+
+> You can do math in the value boxes if needed. EG; `Z scale``/2`
+
+22. You'll need to figure the corrective scaling and positioning out on your own but that should have been a good starting point.
+
+23. Once you have your material and layers setup using UE4 you can import weight masks to your paint layers by right-clicking them under the landscape `Paint` tab and importing them.
