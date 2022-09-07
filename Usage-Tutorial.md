@@ -128,7 +128,6 @@ You should make your level now and save it.
 1. To use `EUW_ImportFBX` you need to set the default fbx import settings.  
 Import a random fbx to bring up the dialog. Use one of your exported and blender converted assets from your `/Umodel/` folder for example.
 
-| Rainbow Six 3: Ravenshield | SWAT 4 |
 | ----- | ----- |
 | ![](https://imgur.com/VcEwBVp.png) | ![](https://imgur.com/gQLspbR.png) |
 
